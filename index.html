@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoOps | Carbon-Aware Cloud Tracker</title>
+    <meta name="description" content="Track your cloud spending alongside your carbon footprint.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="./css/custom_additions.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-leaf brand-icon"></i>
+                <h2>EcoOps</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="view-dashboard">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-target="view-resources">
+                    <i class="fa-solid fa-server"></i> Resources
+                </a>
+                <a href="#" class="nav-item" data-target="view-regions">
+                    <i class="fa-solid fa-globe"></i> Regions
+                </a>
+                <a href="#" class="nav-item" data-target="view-optimization">
+                    <i class="fa-solid fa-bolt"></i> Optimization
+                </a>
+                <a href="#" class="nav-item" data-target="view-settings">
+                    <i class="fa-solid fa-gear"></i> Settings
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=10b981&color=fff" alt="User"
+                        class="avatar">
+                    <div>
+                        <p class="user-name">Cloud Admin</p>
+                        <p class="user-role">FinOps Lead</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div class="header-search">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" id="global-search" placeholder="Search resources, tags, or regions...">
+                </div>
+                <div class="header-actions">
+                    <div class="cloud-picker">
+                        <span class="picker-label">Environment:</span>
+                        <select id="env-picker">
+                            <option value="all">All Environments (Global)</option>
+                            <option value="aws">Production (AWS)</option>
+                            <option value="azure">Staging (Azure)</option>
+                            <option value="gcp">Development (GCP)</option>
+                        </select>
+                    </div>
+                    <button class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+                    <button class="btn btn-primary" id="export-btn"><i class="fa-solid fa-download"></i> Export
+                        Report</button>
+                </div>
+            </header>
+
+            <section id="view-dashboard" class="view-section">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Real-time Sustainability Impact</h1>
+                        <p>Last 30 Days Overview</p>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <h3>Total Cloud Cost</h3>
+                                <div class="icon-wrapper blue"><i class="fa-solid fa-dollar-sign"></i></div>
+                            </div>
+                            <div class="kpi-value">$12,450.00</div>
+                            <div class="kpi-trend positive">
+                                <i class="fa-solid fa-arrow-down"></i> 4.2% vs last month
+                            </div>
+                        </div>
+                        <div class="kpi-card highlight">
+                            <div class="kpi-header">
+                                <h3>Carbon Footprint</h3>
+                                <div class="icon-wrapper green"><i class="fa-solid fa-smog"></i></div>
+                            </div>
+                            <div class="kpi-value">4.2 <span class="unit">mtCO2e</span></div>
+                            <div class="kpi-trend positive">
+                                <i class="fa-solid fa-arrow-down"></i> 12.5% vs last month
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <h3>Eco-Score</h3>
+                                <div class="icon-wrapper yellow"><i class="fa-solid fa-star"></i></div>
+                            </div>
+                            <div class="kpi-value">84<span class="unit">/100</span></div>
+                            <div class="kpi-trend positive">
+                                <i class="fa-solid fa-arrow-up"></i> +3 pts vs last month
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <h3>Potential Savings</h3>
+                                <div class="icon-wrapper purple"><i class="fa-solid fa-lightbulb"></i></div>
+                            </div>
+                            <div class="kpi-value">$2,140.00</div>
+                            <div class="kpi-subtext">Across 14 recommendations</div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-grid">
+                        <div class="chart-container main-chart">
+                            <div class="chart-header">
+                                <h2>Cost vs. Emissions Trend</h2>
+                                <div class="chart-actions">
+                                    <button class="filter-btn active">30D</button>
+                                    <button class="filter-btn">90D</button>
+                                    <button class="filter-btn">1Y</button>
+                                </div>
+                            </div>
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h2>Emissions by Service</h2>
+                            </div>
+                            <canvas id="doughnutChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations Section -->
+                    <div class="recommendations-section">
+                        <div class="section-header">
+                            <h2>Green Optimization Suggestions</h2>
+                            <a href="#" class="view-all">View All <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                        <div class="recommendations-list">
+                            <div class="rec-card">
+                                <div class="rec-icon warning"><i class="fa-solid fa-server"></i></div>
+                                <div class="rec-details">
+                                    <h3>Migrate to eu-north-1 (Stockholm)</h3>
+                                    <p>Transferring non-critical batch jobs to a region with 98% renewable energy.</p>
+                                </div>
+                                <div class="rec-impact">
+                                    <div class="impact-item"><i class="fa-solid fa-leaf"></i> -1.2 mtCO2e</div>
+                                    <div class="impact-item"><i class="fa-solid fa-dollar-sign"></i> -$450/mo</div>
+                                </div>
+                                <button class="btn btn-outline">Apply Action</button>
+                            </div>
+                            <div class="rec-card">
+                                <div class="rec-icon danger"><i class="fa-solid fa-power-off"></i></div>
+                                <div class="rec-details">
+                                    <h3>Terminate Idle EC2 Instances</h3>
+                                    <p>5 instances in us-east-1 have had < 5% CPU utilization for 14 days.</p>
+                                </div>
+                                <div class="rec-impact">
+                                    <div class="impact-item"><i class="fa-solid fa-leaf"></i> -0.8 mtCO2e</div>
+                                    <div class="impact-item"><i class="fa-solid fa-dollar-sign"></i> -$320/mo</div>
+                                </div>
+                                <button class="btn btn-outline">Apply Action</button>
+                            </div>
+                            <div class="rec-card">
+                                <div class="rec-icon info"><i class="fa-solid fa-microchip"></i></div>
+                                <div class="rec-details">
+                                    <h3>Upgrade to Graviton Instances</h3>
+                                    <p>Switching RDS instances to ARM-based processors improves perf/watt.</p>
+                                </div>
+                                <div class="rec-impact">
+                                    <div class="impact-item"><i class="fa-solid fa-leaf"></i> -0.4 mtCO2e</div>
+                                    <div class="impact-item"><i class="fa-solid fa-dollar-sign"></i> -$180/mo</div>
+                                </div>
+                                <button class="btn btn-outline">Apply Action</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Other Views -->
+            <section id="view-resources" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Resources List</h1>
+                        <p>Active compute and storage instances.</p>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Resource Name</th>
+                                    <th>Type</th>
+                                    <th>Region</th>
+                                    <th>Est. Cost/Mo</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resource-table-body">
+                                <!-- Populated dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-regions" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Region Optimization</h1>
+                        <p>Carbon intensity mapped by geography.</p>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <div class="kpi-card highlight">
+                            <div class="kpi-header">
+                                <h3>eu-north-1 (Stockholm)</h3>
+                                <div class="icon-wrapper green"><i class="fa-solid fa-leaf"></i></div>
+                            </div>
+                            <div class="kpi-value">12 <span class="unit">gCO2eq/kWh</span></div>
+                            <p class="kpi-subtext">98% Renewable Energy</p>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <h3>us-west-2 (Oregon)</h3>
+                                <div class="icon-wrapper green"><i class="fa-solid fa-leaf"></i></div>
+                            </div>
+                            <div class="kpi-value">84 <span class="unit">gCO2eq/kWh</span></div>
+                            <p class="kpi-subtext">Hydroelectric Dominated</p>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-header">
+                                <h3>eu-west-1 (Ireland)</h3>
+                                <div class="icon-wrapper yellow"><i class="fa-solid fa-bolt"></i></div>
+                            </div>
+                            <div class="kpi-value">280 <span class="unit">gCO2eq/kWh</span></div>
+                            <p class="kpi-subtext">Mixed Grid</p>
+                        </div>
+                        <div class="kpi-card warning-card">
+                            <div class="kpi-header">
+                                <h3>us-east-1 (N. Virginia)</h3>
+                                <div class="icon-wrapper red"><i class="fa-solid fa-smog"></i></div>
+                            </div>
+                            <div class="kpi-value">384 <span class="unit">gCO2eq/kWh</span></div>
+                            <p class="kpi-subtext">Fossil Heavy Grid</p>
+                        </div>
+                    </div>
+                    <div class="chart-container" style="margin-top: 20px;">
+                        <p style="color: var(--text-muted); text-align: center; padding: 40px;">Interactive map
+                            placeholder</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-optimization" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Optimization Studio</h1>
+                        <p>Deep dive into potential savings.</p>
+                    </div>
+
+                    <div class="recommendations-list full-width">
+                        <div class="rec-card">
+                            <div class="rec-icon warning"><i class="fa-solid fa-server"></i></div>
+                            <div class="rec-details">
+                                <h3>Right-size RDS Instances</h3>
+                                <p>Downgrade `prod-db-replica` from db.r6g.2xlarge to db.r6g.xlarge without performance
+                                    loss.</p>
+                            </div>
+                            <div class="rec-impact">
+                                <div class="impact-item"><i class="fa-solid fa-leaf"></i> -0.5 mtCO2e</div>
+                                <div class="impact-item"><i class="fa-solid fa-dollar-sign"></i> -$240/mo</div>
+                            </div>
+                            <button class="btn btn-outline">Apply Action</button>
+                        </div>
+                        <div class="rec-card">
+                            <div class="rec-icon danger"><i class="fa-solid fa-hdd"></i></div>
+                            <div class="rec-details">
+                                <h3>Delete Unattached EBS Volumes</h3>
+                                <p>Found 12 unattached volumes older than 30 days.</p>
+                            </div>
+                            <div class="rec-impact">
+                                <div class="impact-item"><i class="fa-solid fa-leaf"></i> -0.1 mtCO2e</div>
+                                <div class="impact-item"><i class="fa-solid fa-dollar-sign"></i> -$95/mo</div>
+                            </div>
+                            <button class="btn btn-outline">Apply Action</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-settings" class="view-section" style="display: none;">
+                <div class="dashboard-content">
+                    <div class="page-title">
+                        <h1>Account Settings</h1>
+                        <p>Configure API connections and alerts.</p>
+                    </div>
+
+                    <div class="chart-container settings-form-container">
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label>Cloud Provider</label>
+                                <select class="form-control" id="setting-provider">
+                                    <option value="AWS">AWS</option>
+                                    <option value="Azure">Azure</option>
+                                    <option value="GCP">GCP</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>API Access Key</label>
+                                <input type="password" id="setting-apikey" value="************************"
+                                    class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Monthly Budget Alert ($)</label>
+                                <input type="number" id="setting-budget" value="15000" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Carbon Tracking Mode</label>
+                                <div class="checkbox-group">
+                                    <input type="radio" name="carbon" id="setting-carbon-standard" value="standard"
+                                        checked> Standard (Grid Average)
+                                    <input type="radio" name="carbon" id="setting-carbon-strict" value="strict"> Strict
+                                    (Marginal Emissions)
+                                </div>
+                            </div>
+                            <button type="button" id="save-settings-btn" class="btn btn-primary"
+                                style="margin-top: 16px;">Save Settings</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="./js/app.js?v=2"></script>
+</body>
+
+</html>
